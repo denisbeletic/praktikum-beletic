@@ -128,9 +128,7 @@ Kopiraj u issue ili ga ažuriraj ovdje kako napreduješ.
 
 ## Moj projekt
 
-> Ispuni u 1. tjednu.
-
-- **Ime i prezime:**
-- **Aplikacija:**
-- **Komponente:**
-- **Stack (jezik, baza…):**
+- **Ime i prezime:** Denis Beletić
+- **Aplikacija:** Zbirka recepata
+- **Komponente:** API backend, baza podataka
+- **Stack (jezik, baza…):** Python, fastAPI, PostgreSQL
