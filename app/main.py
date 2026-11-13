@@ -1,17 +1,24 @@
 import os
 import socket
-import redis
-
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, HTTPException, Response
-from fastapi.responses import RedirectResponse
 
-from sqlalchemy import Table, Column, Text, Integer, MetaData, create_engine, select, insert, func, text
+import redis
+from dotenv import load_dotenv
+from fastapi import FastAPI, Response
+from sqlalchemy import (
+    Column,
+    Integer,
+    MetaData,
+    Table,
+    Text,
+    create_engine,
+    select,
+    text,
+)
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.engine import URL
 from sqlalchemy.exc import SQLAlchemyError
 
-from dotenv import load_dotenv
 load_dotenv()   # Čita .env i stavlja sve varijable u okolinu procesa
 
 APP_VERSION = os.getenv("APP_VERSION", "dev")
@@ -48,12 +55,6 @@ cache = redis.Redis.from_url(
     decode_responses = True
 )
 
-# PRIMJER_RECEPATA = [
-#     {"naziv": "Palačinke", "sastojci": ["Brašno", "Mlijeko", "Jaja", "Mineralna voda"], "vrijeme_min": 30},
-#     {"naziv": "Caesar salata", "sastojci": ["Krutoni", "Parmezan", "Salata", "Umak"], "vrijeme_min": 20},
-#     {"naziv": "Kiflice", "sastojci": ["Brašno", "Jaja", "Ulje", "Maslac", "Šunka", "Sir"], "vrijeme_min": 60}
-# ]
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Kreiraj tablicu ako ne postoji pri pokretanju, inače se aplikacija neće pokrenuti
@@ -61,8 +62,8 @@ async def lifespan(app: FastAPI):
     with engine.begin() as connection:
         broj_zapisa = connection.execute(
             text("SELECT COUNT(*) FROM recepti")
-        ).scalar_one()   # scalar_one() uzima jednu vrijednost iz rezultata i vraća kao Py objekt (broj)
-
+        ).scalar_one()   # scalar_one() uzima jednu vrijednost iz rezultata
+                         #  i vraća kao Py objekt (broj)
         if broj_zapisa == 0:
             connection.execute(text(
                 """
@@ -79,8 +80,8 @@ app = FastAPI(title="praktikum-api", lifespan = lifespan)
 @app.get("/")
 def root() -> dict:
     """Početna stranica -> poruka, API verzija, broj posjeta i rute."""
-    visits = cache.incr("visits")   # Ako "visits" postoji u Redis-u on se inkrementira, inače se kreira novi
-    return {
+    visits = cache.incr("visits")   # Ako "visits" postoji u Redis-u on se inkrementira,
+    return {                        # inače se kreira novi
         "message": "Dobrodošli na zbirku recepata!",
         "version": APP_VERSION,
         "number_of_visits": visits,

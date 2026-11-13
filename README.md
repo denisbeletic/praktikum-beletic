@@ -108,7 +108,7 @@ Kopiraj u issue ili ga ažuriraj ovdje kako napreduješ.
 - [ ] `compose.yaml` — cijeli stack se diže s `docker compose up`
 - [ ] CI pipeline: lint + testovi + build imagea na svaki PR
 - [ ] Push imagea u GHCR na merge u `main`
-- [ ] Branch protection na `main` (obavezan PR + zeleni CI) *-> postavljen protection ali ne funkcionira zobg problema sa GitHub education paketom, javljeno nastavniku*
+- [ ] Branch protection na `main` (obavezan PR + zeleni CI) *-> postavljen protection ali ne funkcionira zbog problema sa GitHub education paketom, javljeno nastavniku*
 
 ### Checkpoint 2 (13. tjedan)
 - [ ] Ansible playbook koji priprema okruženje
