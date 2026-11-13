@@ -51,3 +51,47 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 - **Što sam naučio:** ```.gitignore``` je posebno namijenjen kako bi mogli izostaviti određene stvari sa Git-a. Mora se nalaziti u korijenu repo-a da bi vrijedio za cijeli projekt.
 
 ---
+
+&nbsp;
+
+&nbsp;
+
+---
+
+### 2026-11-13 · lab-03 · Brojač posjeta u ```Redis```-u
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Kako napraviti brojač posjeta pomoću ```Redis```-a?
+- **Što je predložio:** Koristiti ```cache.incr("visits")``` u route-u ```/```.
+- **Što sam provjerio / ispravio:** Provjerio sam kako točno funkcionira deklariranje ključa i inkrementiranje postojećeg.
+- **Što sam naučio:** Ako ključ ne postoji u ```Redis```-u, on se pri prvome pozivu deklarira, inače se inkrementira.
+
+---
+
+### 2026-11-13 · lab-03 · Insertanje primjera recapata u ```lifespan```
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Kako ubaciti recepte u bazu pri pokretanju aplikacije?
+- **Što je predložio:** U ```lifespan```-u prije ```yield```-a prebrojati retke, i ako vrati 0 - izvršiti ```INSERT```.
+- **Što sam provjerio / ispravio:** Morao sam popraviti shemu, imena stupaca nisu bila konzistentna sa starom shemom.
+- **Što sam naučio:**  U ```lifespan```-u se sve prije ```yield``` naredbe izvršava pri pokretanju aplikacije, a sve nakon se izvršava pri gašenju aplikacije. U PostgreSQL-u se tekst piše u jednostrukim navodnicima.
+
+---
+
+### 2026-11-13 · lab-03 · Učitavanje ```.env``` pomoću paketa ```python-dotenv```
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Zašto ```make test``` pada (```/health``` vraća ```503```), a ```make run``` radi i aplikacija se u pregledniku ponaša ispravno?
+- **Što je predložio:** Instalirati ```python-dotenv``` i dodati ```load_dotenv()``` na vrh ```main.py```
+- **Što sam provjerio / ispravio:** Testovi (```make test```) nisu vidjeli varijable iz ```.env```, jedino je ```make run``` vidio zbog ```--env-file```.
+- **Što sam naučio:** ```load_dotenv()``` ne vraća nikakve vrijednosti, samo ih upisuje u Python okolinu procesa.
+
+---
+
+### 2026-11-13 · lab-03 · ```.mappings()``` i ```.all()```
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Čemu služe ```.mappings()``` i ```.all()``` u ```connection.execute(...)```?
+- **Što sam naučio:** Rezultati dobiveni iz baze nisu Python objekti, pa zato koristimo ```.mappings()``` da dobivene redove promijenimo u objekte kojima se pristupa po imenu stupca, a ```.all()``` učitava sve redove odjednom u Python listu - ovo je sigurno koristiti čak i nakon zatvaranja ```connection```-a.
+
+---
