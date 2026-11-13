@@ -10,6 +10,27 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: recepti
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+
     steps:
       - uses: actions/checkout@v4
 
@@ -24,6 +45,12 @@ jobs:
         run: ruff check app
 
       - name: Test
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: recepti
+          REDIS_URL: redis://localhost:6379/0
         run: python -m pytest -q
 
   # TODO (6. tjedan): build Docker imagea
