@@ -95,3 +95,13 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 - **Što sam naučio:** Rezultati dobiveni iz baze nisu Python objekti, pa zato koristimo ```.mappings()``` da dobivene redove promijenimo u objekte kojima se pristupa po imenu stupca, a ```.all()``` učitava sve redove odjednom u Python listu - ovo je sigurno koristiti čak i nakon zatvaranja ```connection```-a.
 
 ---
+
+### 2026-11-13 · lab-03 · CI na GitHubu i PostgreSQL/Redis servisi
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Zašto GitHub Actions CI pada na testovima koji provjeravaju ```/health```, i kako to popraviti u ```.github/workflows/ci.yml```?
+- **Što je predložio:** Dodati ```services``` za ```postgres:16``` i ```redis:7``` u job, sa ```pg_isready``` health provjerom i u korak `Test` proslijediti ```POSTGRES_*``` i ```REDIS_URL``` kao ```env```.
+- **Što sam provjerio / ispravio:** CI na runner-u nema Redis ni PostgreSQL jer su lokalno pokrenuti u Dockeru, a ```.env``` nije u gitu. Lozinka za ```POSTGRES_PASSWORD``` ne mora biti ista kao i u ```.env```, ali mora biti ista i u ```services``` i u ```test```-u.
+- **Što sam naučio:** Varijable iz `.env` ne postoje na runner-u, pa ih treba eksplicitno postaviti. Lozinka PostgreSQL-a ne mora biti jednaka u ```ci.yml``` kao i u ```.env```, bitno da su jednake na dijelu gdje su servisi i dio gdje je test.
+
+---
