@@ -104,7 +104,7 @@ Kopiraj u issue ili ga ažuriraj ovdje kako napreduješ.
 
 ### Checkpoint 1 (7. tjedan)
 - [x] Aplikacija s tri komponente: API + baza + Redis, `/health` provjerava obje veze
-- [ ] `Dockerfile` s multi-stage buildom, image manji od 300 MB
+- [x] `Dockerfile` s multi-stage buildom, image manji od 300 MB
 - [ ] `compose.yaml` — cijeli stack se diže s `docker compose up`
 - [ ] CI pipeline: lint + testovi + build imagea na svaki PR
 - [ ] Push imagea u GHCR na merge u `main`
@@ -132,3 +132,52 @@ Kopiraj u issue ili ga ažuriraj ovdje kako napreduješ.
 - **Aplikacija:** Zbirka recepata
 - **Komponente:** API backend, baza podataka
 - **Stack (jezik, baza…):** Python, fastAPI, PostgreSQL, Redis
+
+---
+
+## Kako pokrenuti projekt?
+
+Kopirati ```.env.example``` u ```.env```:
+```bash
+cp .env.example .env
+```
+
+&nbsp;
+
+Promijeniti ručno lozinku za POSTGRES_PASSWORD:
+```python
+POSTGRES_USER=app
+POSTGRES_PASSWORD=promijeni-me  # <--------
+POSTGRES_DB=app
+```
+
+&nbsp;
+
+Pokrenuti PostgreSQL i Redis:
+```bash
+docker run -d --name pg --env-file .env -p 5432:5432 postgres:16
+```
+```bash
+docker run -d --name redis -p 6379:6379 redis:7
+```
+
+&nbsp;
+
+Kreirati network za PostgreSQL i Redis
+```bash
+docker network create praktikum
+```
+
+&nbsp;
+
+Kreirati i pokrenuti container projekta iz image-a:
+```bash
+docker run -d --name api --network praktikum --env-file .env -e POSTGRES_HOST=pg -e REDIS_URL=redis://redis:6379/0 -p 8000:8000 recepti
+```
+
+&nbsp;
+
+Ako ste sve napravili bez ikakvog error-a, projektu pristupate preko:
+- ```localhost:8000```
+    - ```localhost:8000/recepti```
+    - ```localhost:8000/health```
