@@ -105,3 +105,107 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 - **Što sam naučio:** Varijable iz `.env` ne postoje na runner-u, pa ih treba eksplicitno postaviti. Lozinka PostgreSQL-a ne mora biti jednaka u ```ci.yml``` kao i u ```.env```, bitno da su jednake na dijelu gdje su servisi i dio gdje je test.
 
 ---
+
+&nbsp;
+
+&nbsp;
+
+---
+
+### 2026-11-15 · lab-04 · Optimizacija Dockerfile-a
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Optimiziraj naivni ```Dockerfile```.
+
+```Dockerfile
+# ------------------------------ Naive ------------------------------ #
+
+FROM python:3.12
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+**Image build-time**: ```52s```
+
+**Image size**: ```~1.2GB```
+
+**whoami:** ```root```
+
+&nbsp;
+
+```Dockerfile
+# ------------------------------ AI optimized ------------------------------ #
+
+# Koristi specifičnu, manju i redovito ažuriranu sliku
+FROM python:3.12-slim
+
+# Ne pokreći aplikaciju kao root
+RUN groupadd --system app && useradd --system --gid app --home /app app
+
+WORKDIR /app
+
+# Sprječava pisanje .pyc datoteka i osigurava da logovi odmah izlaze
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Instaliraj ovisnosti prije kopiranja koda (bolje keširanje slojeva)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Kopiraj samo potreban kod
+COPY --chown=app:app . .
+
+USER app
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+**Image build-time**: ```18s```
+
+**Image size**: ```~203MB```
+
+**whoami:** ```app```
+
+&nbsp;
+
+AI optimizirani ```Dockerfile``` koristi slim-base, postavlja non-root korisnika i ovisnosti prije koda sprema u cache -> ali nije multi-stage. Pošto ima samo jedan ```FROM```, sve se sprema u finalnome ```image```-u, a za multi-stage treba prvo instalirati ```requirements``` u prvoj fazi pa ih kopirati u drugu.
+
+U finalnome ```Dockerfile```-u sam napravio više prema primjeru sa [Merlina](https://moodle.srce.hr/2026-2027/pluginfile.php/13520465/mod_resource/content/1/04_Kontejneri_1.pdf), sa par promjena:
+
+- ```WORKDIR /app``` -> postavljamo radni direktorij,
+- ```EXPOSE 8000``` -> dokumentacijska naredba, govori Docker-u i čitatelju da aplikacija unutar container-a sluša na ```8000```,
+- ```HEALTHCHECK ... || exit 1``` -> ako ```HEALTHCHECK CMD``` vrati grešku, izvršava se naredba ```exit 1```, što će označiti container kao ```unhealthy```.
+
+&nbsp;
+
+```Dockerfile
+# ------------------------------ Final ------------------------------ #
+
+# Faza 1: instalacija ovisnosti
+FROM python:3.12-slim AS builder
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+# Faza 2: runitme
+FROM python:3.12-slim
+RUN useradd --create-home --uid 10001 app
+COPY --from=builder /install /usr/local
+WORKDIR /app
+COPY . .
+USER app
+EXPOSE 8000
+HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)" || exit 1
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+**Image build-time**: ```17s```
+
+**Image size**: ```~203MB```
+
+**whoami:** ```app```
