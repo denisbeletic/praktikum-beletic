@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Kreira backup docs foldera svakih sat vremena pomoću cron-a. Briše backup-e starije od 7 dana.
-# Pokretanje: ./scripts/backup_docs.sh
+# Kreira backup project foldera svakih sat vremena pomoću cron-a. Briše backup-e starije od 7 dana.
+# Pokretanje: ./scripts/backup_project.sh
 # Exit code: 0 = backup uspješno kreiran, 1 = backup se nije mogao kreirati.
 
 set -euo pipefail
 
 failed=0
-target_direktorij="$HOME/praktikum-beletic/docs"
-destination="$HOME/praktikum-beletic/backup_docs"
+target_direktorij="$HOME/praktikum-beletic"
+destination="$HOME/praktikum-beletic/project_backups"
 keep_days="7"
 
 # Provjera ako postoji direktorij unutar kojeg će se nalaziti svi backup-s
@@ -29,7 +29,9 @@ fi
 
 # Arhiviranje nove arhive
 archive="$destination/backup-$(date '+%F').tar.gz"
-tar -czf "$archive" -C "$target_direktorij/.." docs
+tar -czf "$archive" \
+    --exclude="praktikum-beletic/project_backups" \
+    -C "$target_direktorij/.." praktikum-beletic
 status="SUCCESS"
 echo "$0: $(date '+%F %T') - Backup: $status, arhiva: $archive"
 
