@@ -22,33 +22,33 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 <!-- Tvoji zapisi ispod ove linije. -->
 
-### 2026-11-02 · lab-02 · Ime .sh datoteke -> ```"$0"```
+### 2026-11-02 · lab-02 · Ime .sh datoteke -> `"$0"`
 
 - **Alat:** Claude - Haiku 5.5
 - **Za što:** Kako dobiti ime .sh datoteke?
-- **Što je predložio:** Uporaba ```"$0"```
-- **Što sam provjerio / ispravio:** Testirao sam sa ```echo "$0"```
+- **Što je predložio:** Uporaba `"$0"`
+- **Što sam provjerio / ispravio:** Testirao sam sa `echo "$0"`
 - **Što sam naučio:** Postoje posebni parametri koji vraćaju ili rade razne stvari (kao npr. pozicijski argumenti, broj argumenata, izlazni status posljednje naredbe, itd).
 
 ---
 
-### 2026-11-02 · lab-02 · Izostavljanje apsolutne putanje kod ```tar``` -> ```-C DIR```
+### 2026-11-02 · lab-02 · Izostavljanje apsolutne putanje kod `tar` -> `-C DIR`
 
 - **Alat:** Claude - Haiku 5.5
-- **Za što:** Kako spakirati direktorij ```docs/``` bez da se spakira njegova cijela apsolutna putanja?
-- **Što je predložio:** Uporaba ```tar``` s ```-C DIR``` zastavicom
-- **Što sam provjerio / ispravio:** Morao sam promijeniti ciljani direktorij za zastavicu, prvo ulazi u roditeljski direktorij ```target_direktorij/..``` umjesto ```target_direktorij```
-- **Što sam naučio:** ```-C DIR``` zastavica se koristi da bi ```tar``` prvo ušao u ciljani direktorij, prije nego što počne sa pakiranjem. Sve što slijedi tražiti će relativno u toj mapi, tako da arhiva neće imati apsolutnu putanju.
+- **Za što:** Kako spakirati direktorij `docs/` bez da se spakira njegova cijela apsolutna putanja?
+- **Što je predložio:** Uporaba `tar` s `-C DIR` zastavicom
+- **Što sam provjerio / ispravio:** Morao sam promijeniti ciljani direktorij za zastavicu, prvo ulazi u roditeljski direktorij `target_direktorij/..` umjesto `target_direktorij`
+- **Što sam naučio:** `-C DIR` zastavica se koristi da bi `tar` prvo ušao u ciljani direktorij, prije nego što počne sa pakiranjem. Sve što slijedi tražiti će relativno u toj mapi, tako da arhiva neće imati apsolutnu putanju.
 
 ---
 
-### 2026-11-02 · lab-02 · Izostavljanje mapa sa Git-a -> ```.gitignore```
+### 2026-11-02 · lab-02 · Izostavljanje mapa sa Git-a -> `.gitignore`
 
 - **Alat:** Claude - Haiku 5.5
 - **Za što:** Kako ignorirati mapu backup_docs/ u Git-u?
-- **Što je predložio:** Dodati mapu u ```.gitignore```
-- **Što sam provjerio / ispravio:** Sintaksa pisanja unutar ```.gitignore```-a, provjera ako se nalazi u korijenu i provjerio sa ```git status```
-- **Što sam naučio:** ```.gitignore``` je posebno namijenjen kako bi mogli izostaviti određene stvari sa Git-a. Mora se nalaziti u korijenu repo-a da bi vrijedio za cijeli projekt.
+- **Što je predložio:** Dodati mapu u `.gitignore`
+- **Što sam provjerio / ispravio:** Sintaksa pisanja unutar `.gitignore`-a, provjera ako se nalazi u korijenu i provjerio sa `git status`
+- **Što sam naučio:** `.gitignore` je posebno namijenjen kako bi mogli izostaviti određene stvari sa Git-a. Mora se nalaziti u korijenu repo-a da bi vrijedio za cijeli projekt.
 
 ---
 
@@ -58,51 +58,51 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 ---
 
-### 2026-11-13 · lab-03 · Brojač posjeta u ```Redis```-u
+### 2026-11-13 · lab-03 · Brojač posjeta u `Redis`-u
 
 - **Alat:** Claude - Haiku 5.5
-- **Za što:** Kako napraviti brojač posjeta pomoću ```Redis```-a?
-- **Što je predložio:** Koristiti ```cache.incr("visits")``` u route-u ```/```.
+- **Za što:** Kako napraviti brojač posjeta pomoću `Redis`-a?
+- **Što je predložio:** Koristiti `cache.incr("visits")` u route-u `/`.
 - **Što sam provjerio / ispravio:** Provjerio sam kako točno funkcionira deklariranje ključa i inkrementiranje postojećeg.
-- **Što sam naučio:** Ako ključ ne postoji u ```Redis```-u, on se pri prvome pozivu deklarira, inače se inkrementira.
+- **Što sam naučio:** Ako ključ ne postoji u `Redis`-u, on se pri prvome pozivu deklarira, inače se inkrementira.
 
 ---
 
-### 2026-11-13 · lab-03 · Insertanje primjera recapata u ```lifespan```
+### 2026-11-13 · lab-03 · Insertanje primjera recapata u `lifespan`
 
 - **Alat:** Claude - Haiku 5.5
 - **Za što:** Kako ubaciti recepte u bazu pri pokretanju aplikacije?
-- **Što je predložio:** U ```lifespan```-u prije ```yield```-a prebrojati retke, i ako vrati 0 - izvršiti ```INSERT```.
+- **Što je predložio:** U `lifespan`-u prije `yield`-a prebrojati retke, i ako vrati 0 - izvršiti `INSERT`.
 - **Što sam provjerio / ispravio:** Morao sam popraviti shemu, imena stupaca nisu bila konzistentna sa starom shemom.
-- **Što sam naučio:**  U ```lifespan```-u se sve prije ```yield``` naredbe izvršava pri pokretanju aplikacije, a sve nakon se izvršava pri gašenju aplikacije. U PostgreSQL-u se tekst piše u jednostrukim navodnicima.
+- **Što sam naučio:**  U `lifespan`-u se sve prije `yield` naredbe izvršava pri pokretanju aplikacije, a sve nakon se izvršava pri gašenju aplikacije. U PostgreSQL-u se tekst piše u jednostrukim navodnicima.
 
 ---
 
-### 2026-11-13 · lab-03 · Učitavanje ```.env``` pomoću paketa ```python-dotenv```
+### 2026-11-13 · lab-03 · Učitavanje `.env` pomoću paketa `python-dotenv`
 
 - **Alat:** Claude - Haiku 5.5
-- **Za što:** Zašto ```make test``` pada (```/health``` vraća ```503```), a ```make run``` radi i aplikacija se u pregledniku ponaša ispravno?
-- **Što je predložio:** Instalirati ```python-dotenv``` i dodati ```load_dotenv()``` na vrh ```main.py```
-- **Što sam provjerio / ispravio:** Testovi (```make test```) nisu vidjeli varijable iz ```.env```, jedino je ```make run``` vidio zbog ```--env-file```.
-- **Što sam naučio:** ```load_dotenv()``` ne vraća nikakve vrijednosti, samo ih upisuje u Python okolinu procesa.
+- **Za što:** Zašto `make test` pada (`/health` vraća `503`), a `make run` radi i aplikacija se u pregledniku ponaša ispravno?
+- **Što je predložio:** Instalirati `python-dotenv` i dodati `load_dotenv()` na vrh `main.py`
+- **Što sam provjerio / ispravio:** Testovi (`make test`) nisu vidjeli varijable iz `.env`, jedino je `make run` vidio zbog `--env-file`.
+- **Što sam naučio:** `load_dotenv()` ne vraća nikakve vrijednosti, samo ih upisuje u Python okolinu procesa.
 
 ---
 
-### 2026-11-13 · lab-03 · ```.mappings()``` i ```.all()```
+### 2026-11-13 · lab-03 · `.mappings()` i `.all()`
 
 - **Alat:** Claude - Haiku 5.5
-- **Za što:** Čemu služe ```.mappings()``` i ```.all()``` u ```connection.execute(...)```?
-- **Što sam naučio:** Rezultati dobiveni iz baze nisu Python objekti, pa zato koristimo ```.mappings()``` da dobivene redove promijenimo u objekte kojima se pristupa po imenu stupca, a ```.all()``` učitava sve redove odjednom u Python listu - ovo je sigurno koristiti čak i nakon zatvaranja ```connection```-a.
+- **Za što:** Čemu služe `.mappings()` i `.all()` u `connection.execute(...)`?
+- **Što sam naučio:** Rezultati dobiveni iz baze nisu Python objekti, pa zato koristimo `.mappings()` da dobivene redove promijenimo u objekte kojima se pristupa po imenu stupca, a `.all()` učitava sve redove odjednom u Python listu - ovo je sigurno koristiti čak i nakon zatvaranja `connection`-a.
 
 ---
 
 ### 2026-11-13 · lab-03 · CI na GitHubu i PostgreSQL/Redis servisi
 
 - **Alat:** Claude - Haiku 5.5
-- **Za što:** Zašto GitHub Actions CI pada na testovima koji provjeravaju ```/health```, i kako to popraviti u ```.github/workflows/ci.yml```?
-- **Što je predložio:** Dodati ```services``` za ```postgres:16``` i ```redis:7``` u job, sa ```pg_isready``` health provjerom i u korak `Test` proslijediti ```POSTGRES_*``` i ```REDIS_URL``` kao ```env```.
-- **Što sam provjerio / ispravio:** CI na runner-u nema Redis ni PostgreSQL jer su lokalno pokrenuti u Dockeru, a ```.env``` nije u gitu. Lozinka za ```POSTGRES_PASSWORD``` ne mora biti ista kao i u ```.env```, ali mora biti ista i u ```services``` i u ```test```-u.
-- **Što sam naučio:** Varijable iz `.env` ne postoje na runner-u, pa ih treba eksplicitno postaviti. Lozinka PostgreSQL-a ne mora biti jednaka u ```ci.yml``` kao i u ```.env```, bitno da su jednake na dijelu gdje su servisi i dio gdje je test.
+- **Za što:** Zašto GitHub Actions CI pada na testovima koji provjeravaju `/health`, i kako to popraviti u `.github/workflows/ci.yml`?
+- **Što je predložio:** Dodati `services` za `postgres:16` i `redis:7` u job, sa `pg_isready` health provjerom i u korak `Test` proslijediti `POSTGRES_*` i `REDIS_URL` kao `env`.
+- **Što sam provjerio / ispravio:** CI na runner-u nema Redis ni PostgreSQL jer su lokalno pokrenuti u Dockeru, a `.env` nije u gitu. Lozinka za `POSTGRES_PASSWORD` ne mora biti ista kao i u `.env`, ali mora biti ista i u `services` i u `test`-u.
+- **Što sam naučio:** Varijable iz `.env` ne postoje na runner-u, pa ih treba eksplicitno postaviti. Lozinka PostgreSQL-a ne mora biti jednaka u `ci.yml` kao i u `.env`, bitno da su jednake na dijelu gdje su servisi i dio gdje je test.
 
 ---
 
@@ -115,7 +115,7 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 ### 2026-11-15 · lab-04 · Optimizacija Dockerfile-a
 
 - **Alat:** Claude - Haiku 5.5
-- **Za što:** Optimiziraj naivni ```Dockerfile```.
+- **Za što:** Optimiziraj naivni `Dockerfile`.
 
 ```Dockerfile
 # ------------------------------ Naive ------------------------------ #
@@ -127,11 +127,11 @@ RUN pip install -r requirements.txt
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-**Image build-time**: ```52s```
+**Image build-time**: `52s`
 
-**Image size**: ```~1.2GB```
+**Image size**: `~1.2GB`
 
-**whoami:** ```root```
+**whoami:** `root`
 
 &nbsp;
 
@@ -166,21 +166,21 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-**Image build-time**: ```18s```
+**Image build-time**: `18s`
 
-**Image size**: ```~203MB```
+**Image size**: `~203MB`
 
-**whoami:** ```app```
+**whoami:** `app`
 
 &nbsp;
 
-AI optimizirani ```Dockerfile``` koristi slim-base, postavlja non-root korisnika i ovisnosti prije koda sprema u cache -> ali nije multi-stage. Pošto ima samo jedan ```FROM```, sve se sprema u finalnome ```image```-u, a za multi-stage treba prvo instalirati ```requirements``` u prvoj fazi pa ih kopirati u drugu.
+AI optimizirani `Dockerfile` koristi slim-base, postavlja non-root korisnika i ovisnosti prije koda sprema u cache -> ali nije multi-stage. Pošto ima samo jedan `FROM`, sve se sprema u finalnome `image`-u, a za multi-stage treba prvo instalirati `requirements` u prvoj fazi pa ih kopirati u drugu.
 
-U finalnome ```Dockerfile```-u sam napravio više prema primjeru sa [Merlina](https://moodle.srce.hr/2026-2027/pluginfile.php/13520465/mod_resource/content/1/04_Kontejneri_1.pdf), sa par promjena:
+U finalnome `Dockerfile`-u sam napravio više prema primjeru sa [Merlina](https://moodle.srce.hr/2026-2027/pluginfile.php/13520465/mod_resource/content/1/04_Kontejneri_1.pdf), sa par promjena:
 
-- ```WORKDIR /app``` -> postavljamo radni direktorij,
-- ```EXPOSE 8000``` -> dokumentacijska naredba, govori Docker-u i čitatelju da aplikacija unutar container-a sluša na ```8000```,
-- ```HEALTHCHECK ... || exit 1``` -> ako ```HEALTHCHECK CMD``` vrati grešku, izvršava se naredba ```exit 1```, što će označiti container kao ```unhealthy```.
+- `WORKDIR /app` -> postavljamo radni direktorij,
+- `EXPOSE 8000` -> dokumentacijska naredba, govori Docker-u i čitatelju da aplikacija unutar container-a sluša na `8000`,
+- `HEALTHCHECK ... || exit 1` -> ako `HEALTHCHECK CMD` vrati grešku, izvršava se naredba `exit 1`, što će označiti container kao `unhealthy`.
 
 &nbsp;
 
@@ -204,8 +204,34 @@ HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http:/
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-**Image build-time**: ```17s```
+**Image build-time**: `17s`
 
-**Image size**: ```~203MB```
+**Image size**: `~203MB`
 
-**whoami:** ```app```
+**whoami:** `app`
+
+---
+
+&nbsp;
+
+&nbsp;
+
+---
+
+### 2026-11-22 · lab-05 · `/dev/null`
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Što je datoteka `/dev/null`?
+- **Što sam naučio:** `/dev/null` je posebna datoteka u Linux/Unix sustavima koja automatski briše sve što se u nju zapiše.
+- **Što sam provjerio / ispravio:** Provjerio ako `>/dev/null 2>&1` i `>/dev/null 2>/dev/null` daje isti rezultat, odnosno ako se output šalje na isto mjesto.
+
+---
+
+### 2026-11-22 · lab-05 · `context:` unutar `compose.yaml`
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Unutar `compose.yaml`, čemu služi `context:` unutar `build:` bloka?
+- **Što sam naučio:** `context` je mapa koja se šalje Docker daemonu pri build-u slike, unutar koje se može kopirati samo datoteke iz te mape.
+- **Što sam provjerio / ispravio:** Provjerio da li se može ovaj dio kraće napisati, ali da funkcionalnost se ne promijeni. Saznao da se može napisati kao `build: ./app` -> funkcionalnost ostaje praktički ista. 
+
+---

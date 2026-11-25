@@ -24,4 +24,4 @@ Thumbs.db
 helm/**/charts/*.tgz
 
 # Backup
-backup_docs/
+project_backups/
