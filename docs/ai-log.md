@@ -235,3 +235,19 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 - **Što sam provjerio / ispravio:** Provjerio da li se može ovaj dio kraće napisati, ali da funkcionalnost se ne promijeni. Saznao da se može napisati kao `build: ./app` -> funkcionalnost ostaje praktički ista. 
 
 ---
+
+&nbsp;
+
+&nbsp;
+
+---
+
+### 2026-12-01 · lab-06 · Preskakanje servisa u CI-u
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Kako preskočiti servise u `ci.yml` s obzirom da nisam koristio `conftest.py`?
+- **Što je predložio:** Ukloniti `services` u `test` job-u i `env` dio unutar `Test` step-a u `ci.yml` te `--deselect` funkcije `test_health_returns_ok` unutar `test_health.py` pri `run`-u.
+- **Što sam provjerio / ispravio:** Pri namjernom rušenju `health`-a radi testiranja `ci`-a (`demo-red-ci`), pokušao sam `--ignore` na cijelu datoteku (radi preskakanja dijela koji testira `health` servisa), ali to je isključilo sve testove, uključujući onog kojeg smo modificirali u `test_health.py` - rezultat toga je bio da CI javlja `no tests ran`.
+- **Što sam naučio:** `--ignore` isključuje cijelu datoteku, dok `--deselect` samo jedan konkretan test. AKo se preskoče svi testovi, `pytest` javlja `no tests ran`.
+
+---
