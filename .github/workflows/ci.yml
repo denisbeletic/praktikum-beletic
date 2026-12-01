@@ -31,7 +31,6 @@ jobs:
 
       - name: Test
         run: python -m pytest -q --deselect app/tests/test_health.py::test_health_returns_ok
-        run: python -m pytest -q --deselect app/tests/test_health.py::test_root_has_version
         # nisam koristio conftest.py iz 3. tjedna, zato preskačem sevise u CI-u
   
   # TODO (6. tjedan): build Docker imagea
