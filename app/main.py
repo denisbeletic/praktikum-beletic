@@ -79,25 +79,28 @@ app = FastAPI(title="praktikum-api", lifespan = lifespan)
 
 @app.get("/")
 def root() -> dict:
-    """Početna stranica -> poruka, API verzija, broj posjeta i rute."""
-    visits = cache.incr("visits")   # Ako "visits" postoji u Redis-u on se inkrementira,
-    return {                        # inače se kreira novi
+    """Početna stranica -> poruka, API verzija i rute."""
+    return {
         "message": "Dobrodošli na zbirku recepata!",
         "version": APP_VERSION,
-        "number_of_visits": visits,
         "routes": ["/", "/recipes", "/health"]
     }
 
 @app.get("/recipes")
 def recipes() -> dict:
-    """Vraća popis svih spremljenih recepata."""
+    """Vraća popis svih spremljenih recepata i broj posjeta."""
+    visits = cache.incr("visits")   # Ako "visits" postoji u Redis-u on se inkrementira,
+                                    # inače se kreira novi
     with engine.connect() as connection:
         redovi = connection.execute(select(recepti)).mappings().all()
     svi_recepti = []
     for red in redovi:
         recept = dict(red)   # db vraća red, pa ga ovdje pretvorimo u rječnik
         svi_recepti.append(recept)
-    return {"recipes": svi_recepti}
+    return {
+        "number_of_visits": visits,
+        "recipes": svi_recepti,
+    }
 
 @app.get("/health")
 def health(response: Response) -> dict:
