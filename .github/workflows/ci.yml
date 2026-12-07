@@ -93,6 +93,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./app
+          file: ./app/dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}    # referencira se preko id: meta - iz Image tags
