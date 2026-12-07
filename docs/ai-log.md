@@ -251,3 +251,37 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 - **Što sam naučio:** `--ignore` isključuje cijelu datoteku, dok `--deselect` samo jedan konkretan test. AKo se preskoče svi testovi, `pytest` javlja `no tests ran`.
 
 ---
+
+&nbsp;
+
+&nbsp;
+
+--- 
+
+### 2026-12-01 · lab-07 · `images: ghcr.io/${{ github.repository }}`
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Što je i čemu služo `images:` u koraku `docker/metadata-action` ?
+- **Što je predložio:** Postaviti `images: ghcr.io/${{ github.repository }}`, pa će metadata-action generirati pune tagove za tu sliku.
+- **Što sam naučio:** `images` govori akciji ime slike u registru na koje se primjenjuju tagovi (`sha`, `latest`) i labele koje ona generira.
+
+---
+
+### 2026-12-01 · lab-07 · `tags` i `labels` iz `steps.meta.outputs`
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Kako u koraku `Build and Push` proslijediti tagove i labele koje je generirao `metadata-action`?
+- **Što je predložio:** `tags: ${{ steps.meta.outputs.tags }}` i `labels: ${{ steps.meta.outputs.labels }}`, s `id: meta` na koraku metadata.
+- **Što sam provjerio / ispravio:** `tags` je bio pogrešno napisan dva puta - ispravljeno. 
+- **Što sam naučio:** `steps.<id>.outputs.<tags/labels>` čita izlaz prethodnog koraka. `tags` je popis tagova, a `labels` su labele slike. Referencira se preko `id: meta` na koraku `Image tags`.
+
+---
+
+### 2026-12-01 · lab-07 · `ARG` i `ENV` za `APP_VERSION` u Dockerfileu
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Kako verzija (`sha`) iz `build-args` dolazi do aplikacije u Docker imageu?
+- **Što je predložio:** Dodati `ARG APP_VERSION=dev` prije `ENV APP_VERSION=${APP_VERSION}` u runtime fazi.
+- **Što sam naučio:** `ARG` postoji samo tijekom builda i dobiva vrijednost iz `--build-arg`, a `ENV` ostaje u slici i kontejneru - zato se `ARG` povezuje s `ENV`. `ARG` iz jedne faze ne prelazi u drugu sam po sebi, pa ga treba ponoviti u runtime fazi.
+
+---
