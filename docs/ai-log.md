@@ -258,7 +258,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 --- 
 
-### 2026-12-01 · lab-07 · `images: ghcr.io/${{ github.repository }}`
+### 2026-12-07 · lab-07 · `images: ghcr.io/${{ github.repository }}`
 
 - **Alat:** Claude - Haiku 5.5
 - **Za što:** Što je i čemu služo `images:` u koraku `docker/metadata-action` ?
@@ -267,7 +267,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-### 2026-12-01 · lab-07 · `tags` i `labels` iz `steps.meta.outputs`
+### 2026-12-07 · lab-07 · `tags` i `labels` iz `steps.meta.outputs`
 
 - **Alat:** Claude - Haiku 5.5
 - **Za što:** Kako u koraku `Build and Push` proslijediti tagove i labele koje je generirao `metadata-action`?
@@ -277,7 +277,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-### 2026-12-01 · lab-07 · `ARG` i `ENV` za `APP_VERSION` u Dockerfileu
+### 2026-12-07 · lab-07 · `ARG` i `ENV` za `APP_VERSION` u Dockerfileu
 
 - **Alat:** Claude - Haiku 5.5
 - **Za što:** Kako verzija (`sha`) iz `build-args` dolazi do aplikacije u Docker imageu?
@@ -285,3 +285,11 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 - **Što sam naučio:** `ARG` postoji samo tijekom builda i dobiva vrijednost iz `--build-arg`, a `ENV` ostaje u slici i kontejneru - zato se `ARG` povezuje s `ENV`. `ARG` iz jedne faze ne prelazi u drugu sam po sebi, pa ga treba ponoviti u runtime fazi.
 
 ---
+
+### 2026-12-07 · lab-07 · `CI` Publish job ne može pronaći Dockerfile
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Kako da `publish` job pronađe Dockerfile bez premještanja u root?
+- **Što je predložio:** Dodati `context: ./app` u `Build and Push`.
+- **Već postoji sličan zapis ovome**: 2026-11-22 · lab-05 · `context:` unutar `compose.yaml`
+--- 
