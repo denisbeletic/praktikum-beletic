@@ -286,10 +286,10 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 ---
 
-### 2026-12-07 · lab-07 · `CI` Publish job ne može pronaći Dockerfile
+### 2026-12-07 · lab-07 / ci-publish-fix · `CI` Publish job ne može pronaći Dockerfile
 
 - **Alat:** Claude - Haiku 5.5
 - **Za što:** Kako da `publish` job pronađe Dockerfile bez premještanja u root?
-- **Što je predložio:** Dodati `context: ./app` u `Build and Push`.
-- **Već postoji sličan zapis ovome**: 2026-11-22 · lab-05 · `context:` unutar `compose.yaml`
+- **Što je predložio:** Dodati `context: ./app`, `file: ./app/Dockerfile` i `checkout` action u `Build and Push`.
+- **Što sam naučio:** `checkout` preuzme repo na runner, a `context` je mapa koju Docker šalje na build - relativna na korijen repoa. `file` je putanja do Dockerfilea i može biti različita od konteksta.
 --- 
