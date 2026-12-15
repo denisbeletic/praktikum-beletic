@@ -110,7 +110,7 @@ Kopiraj u issue ili ga ažuriraj ovdje kako napreduješ.
 - [x] Push imagea u GHCR na merge u `main`
 - [x] Branch protection na `main` (obavezan PR + zeleni CI)
 ### Checkpoint 2 (13. tjedan)
-- [ ] Ansible playbook koji priprema okruženje
+- [x] Ansible playbook koji priprema okruženje
 - [ ] Aplikacija radi na kind clusteru (Deployments, Services, ConfigMaps, Secrets)
 - [ ] Helm chart s `values.yaml` za barem dva okruženja
 - [ ] Argo CD sinkronizira cluster iz ovog repozitorija (GitOps)
