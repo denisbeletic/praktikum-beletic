@@ -25,3 +25,6 @@ helm/**/charts/*.tgz
 
 # Backup
 project_backups/
+
+# Ansible - SSH ključ
+infra/ansible/.ssh/

@@ -1,0 +1,59 @@
+- name: Web server
+  hosts: web
+  become: true
+
+  vars:
+    app_name: praktikum-beletic-recepti
+
+    naslov: "Pozdrav iz praktikum-beletic!"
+    # Popis za petlju u templateu ({% for %} u index.html.j2)
+    znacajke:
+      - nginx s konfiguracijom iz template-a
+      - /health za provjeru rada
+
+  tasks:
+    - name: Instaliraj nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600    # apt update max. jednom / sat
+
+    - name: Pokreni nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+      # U --check nacinu nginx nije stvarno instaliran, pa servisa još nema
+      ignore_errors: "{{ ansible_check_mode }}"
+
+    - name: Konfiguriraj site iz template-a
+      ansible.builtin.template:
+        src: templates/nginx_site.conf.j2
+        dest: /etc/nginx/sites-available/{{ app_name }}
+        mode: "0644"
+      notify: Reload nginx
+
+    - name: Ukloni default nginx site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Reload nginx
+
+    - name: Postavi index.html
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Omogući site
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/{{ app_name }}
+        dest: /etc/nginx/sites-enabled/{{ app_name }}
+        state: link
+      notify: Reload nginx
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

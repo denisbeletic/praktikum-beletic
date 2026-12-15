@@ -1,0 +1,15 @@
+# {{ ansible_managed }}
+server {
+    listen 80 default_server;
+    server_name {{ inventory_hostname }};
+    root /var/www/html;
+    index index.html;
+
+    server_tokens off;            # ne otkrivaj verziju nginxa u zaglavljima
+
+    # Za provjeru da server radi (isto kao /health u aplikaciji).
+    location = /health {
+        default_type text/plain;
+        return 200 "ok: {{ inventory_hostname }}\n";
+    }
+}

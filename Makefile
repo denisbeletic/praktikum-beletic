@@ -1,4 +1,4 @@
-.PHONY: help check install test lint run cluster-up cluster-down
+.PHONY: help check install test lint run cluster-up cluster-down server-up server-down
 
 CLUSTER := praktikum
 
@@ -27,3 +27,28 @@ cluster-up:      ## Podigni lokalni kind cluster
 
 cluster-down:    ## Obriši lokalni kind cluster
 	kind delete cluster --name $(CLUSTER)
+
+# Ansible
+ANSIBLE_DIR := infra/ansible
+SERVER      := praktikum-beletic-server
+SERVER_NET  := praktikum-beletic-ansible
+# ime:ssh-port:port-na-računalu:port-u-kontejneru. Isto mora pisati u infra/ansible/inventory.ini.
+# web1: nginx (80) na 8082; db1: PostgreSQL (5432) na 5433, da ne smeta lokalnom Postgresu.
+SERVERS     := web1:2222:8082:80 db1:2223:5433:5432
+
+server-up:       ## Digni dva čista Ubuntu "servera" za Ansible: web1, db1 (SSH 2222-2223)
+	@test -f $(ANSIBLE_DIR)/.ssh/id_ed25519 || (mkdir -p $(ANSIBLE_DIR)/.ssh && ssh-keygen -q -t ed25519 -N '' -C ansible-praktikum -f $(ANSIBLE_DIR)/.ssh/id_ed25519)
+	docker build -q -t $(SERVER) $(ANSIBLE_DIR)/server
+	@docker network inspect $(SERVER_NET) >/dev/null 2>&1 || docker network create $(SERVER_NET) >/dev/null
+	@for s in $(SERVERS); do \
+	  name=$${s%%:*}; r=$${s#*:}; ssh=$${r%%:*}; r=$${r#*:}; host=$${r%%:*}; port=$${r#*:}; \
+	  docker run -d --name $(SERVER)-$$name --hostname $$name --network $(SERVER_NET) \
+	    -p $$ssh:22 -p $$host:$$port \
+	    -e SSH_PUBLIC_KEY="$$(cat $(ANSIBLE_DIR)/.ssh/id_ed25519.pub)" $(SERVER) >/dev/null \
+	  && echo "$$name: ssh localhost:$$ssh, port $$port na localhost:$$host"; \
+	done
+
+server-down:     ## Obriši sve "servere" (sve što je Ansible napravio nestaje)
+	@for s in $(SERVERS); do docker rm -f $(SERVER)-$${s%%:*} >/dev/null 2>&1 || true; done
+	@docker network rm $(SERVER_NET) >/dev/null 2>&1 || true
+	@echo "serveri obrisani"

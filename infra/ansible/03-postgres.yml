@@ -1,0 +1,34 @@
+- name: DB server
+  hosts: db
+  become: true
+
+  vars:
+    db_port: 5432
+    db_name: recepti
+  
+  tasks:
+    - name: Instaliraj PostgreSQL
+      ansible.builtin.apt:
+        name: postgresql
+        state: present
+        update_cache: true
+        cache_valid_time: 3600    # apt update max. jednom / sat
+
+    - name: Pokreni PostgreSQL
+      ansible.builtin.service:
+        name: postgresql
+        state: started
+      ignore_errors: "{{ ansible_check_mode }}"
+    
+    - name: Postavi env datoteku za app
+      ansible.builtin.template:
+        src: templates/postgres_env.j2
+        dest: /etc/praktikum-beletic.env
+        mode: "0640"
+      notify: Restart postgresql
+
+  handlers:
+    - name: Restart postgresql
+      ansible.builtin.service:
+        name: postgresql
+        state: restarted
