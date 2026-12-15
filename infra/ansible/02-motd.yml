@@ -1,0 +1,13 @@
+- name: Message of the day
+  hosts: all
+  become: true
+
+  vars:
+    msg: "Ovim serverom upravlja Ansible. Dobrodošli na praktikum-beletic: Recepti."
+
+  tasks:
+    - name: MOTD
+      ansible.builtin.template:
+        src: templates/motd.j2
+        dest: /etc/motd
+        mode: "0644"

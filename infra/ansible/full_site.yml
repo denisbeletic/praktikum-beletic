@@ -1,0 +1,14 @@
+# Cijela infrastruktura jednom naredbom.
+#
+#   ansible-playbook full_site.yml                     # sve
+#   ansible-playbook full_site.yml --limit web         # samo web
+#   ansible-playbook full_site.yml --list-tasks        # što bi se izvršilo
+
+- name: Web server
+  ansible.builtin.import_playbook: 01-nginx.yml
+
+- name: Message of the day
+  ansible.builtin.import_playbook: 02-motd.yml
+
+- name: DB server
+  ansible.builtin.import_playbook: 03-postgres.yml

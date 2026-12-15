@@ -292,4 +292,37 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 - **Za što:** Kako da `publish` job pronađe Dockerfile bez premještanja u root?
 - **Što je predložio:** Dodati `context: ./app`, `file: ./app/Dockerfile` i `checkout` action u `Build and Push`.
 - **Što sam naučio:** `checkout` preuzme repo na runner, a `context` je mapa koju Docker šalje na build - relativna na korijen repoa. `file` je putanja do Dockerfilea i može biti različita od konteksta.
+---
+
+&nbsp;
+
+&nbsp;
+
 --- 
+
+### 2026-12-14 · lab-08 · Uklanjanje zadanog `nginx` site-a
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Kako riješiti `duplicate default server for 0.0.0.0:80` u `nginx -t`?
+- **Što je predložio:** Obrisati `/etc/nginx/sites-enabled/default` taskom `file` sa `state: absent`, uz `notify` na handler za reload.
+- **Što sam provjerio / ispravio:** Problem je bio default-ni `nginx` site - sukobljavao se sa mojom stranicom. Provjerio sam `sudo nginx -t` preko SSH-a, vraća `test is successful`.
+- **Što sam naučio:** `nginx` dopušta samo jedan `default_server` po adresi i portu.
+
+---
+
+### 2026-12-14 · lab-08 · Omogućavanje site-a (sites-enabled)
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Zašto se konfiguracija site-a ne piše direktno u `sites-enabled/`, nego u `sites-available/` pa se povezuje simboličkom vezom?
+- **Što je predložio:** Predložak zapisati u `sites-available/`, a taskom `file` sa `state: link` napraviti simboličku vezu u `sites-enabled/`.
+- **Što sam naučio:** `sites-available/` je spremište konfiguracija, a `sites-enabled/` sadrži samo aktivne. Simbolička veza je samo pokazivač, a ne hard copy - zato promjena u izvoru vrijedi i za aktivni site.
+
+---
+
+### 2026-12-14 · lab-08 · `mode: "0644"`
+
+- **Alat:** Claude - Haiku 5.5
+- **Za što:** Što znači `mode: "0644"` i zašto je zapisan u navodnicima?
+- **Što sam naučio:** `0644` je oktalni zapis dozvola - vlasnik čita i piše (`rw-`), grupa i ostali samo čitaju (`r--`) -> mora biti u navodnicima jer bi inače YAML mogao shvatiti da je to normalni broj i maknuti vodeću nulu.
+
+---
