@@ -35,10 +35,14 @@ ansible-playbook 01-nginx.yml
 ```
 
 ```bash
-ansible-playbook 02-postgres.yml
+ansible-playbook 02-motd.yml
 ```
 
-Ili možete ih oba pokrenuti preko `full_site.yml`:
+```bash
+ansible-playbook 03-postgres.yml
+```
+
+Ili možete ih pokrenuti preko `full_site.yml`:
 
 ```bash
 ansible-playbook full_site.yml
